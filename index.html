@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15 Años — Nahiara Quinteros (Brindis Sorpresa)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose-deep: #8b1e4b;
+      --rose-main: #c93b76;
+      --rose-bright: #eb639b;
+      --rose-soft: #f7b2cf;
+      --rose-blush: #fde7f0;
+      --rose-cream: #fff7fa;
+      --gold-accent: #c59b43;
+      --gold-light: #f3dfad;
+      --text-dark: #3b1526;
+      --text-muted: #6f3e54;
+      --white: #ffffff;
+      --shadow-soft: 0 18px 45px rgba(139, 30, 75, 0.14);
+      --shadow-card: 0 24px 60px rgba(92, 16, 48, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 214, 232, 0.9) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(247, 178, 207, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(253, 231, 240, 0.95) 0%, transparent 55%),
+        linear-gradient(160deg, #fff5f9 0%, #fce3ee 52%, #f8d2e3 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo decorativo en tonos rosa */
+    .bg-petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(28px);
+      opacity: 0.45;
+      animation: floatOrb 9s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 240px;
+      height: 240px;
+      background: #ff9bc4;
+      top: -50px;
+      left: -60px;
+    }
+
+    .orb-2 {
