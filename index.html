@@ -73,3 +73,998 @@
     }
 
     .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: #f472aa;
+      bottom: 8%;
+      right: -80px;
+      animation-delay: -3s;
+    }
+
+    .orb-3 {
+      width: 190px;
+      height: 190px;
+      background: #ffcce1;
+      top: 45%;
+      left: 6%;
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-18px) scale(1.04); }
+    }
+
+    /* Confeti al abrir */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+      display: none;
+    }
+
+    /* Botón flotante de música */
+    .music-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--rose-main), var(--rose-deep));
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(139, 30, 75, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .music-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(139, 30, 75, 0.4);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      height: 5px;
+      background: var(--gold-light);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .music-fab.playing .eq-bars span:nth-child(1) {
+      animation: eqBounce 0.7s ease-in-out infinite;
+    }
+    .music-fab.playing .eq-bars span:nth-child(2) {
+      animation: eqBounce 0.7s ease-in-out 0.2s infinite;
+    }
+    .music-fab.playing .eq-bars span:nth-child(3) {
+      animation: eqBounce 0.7s ease-in-out 0.4s infinite;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* SOBRE SECRETO INICIAL */
+    .envelope-overlay {
+      position: relative;
+      z-index: 20;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      text-align: center;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .envelope-overlay.hidden-envelope {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+    }
+
+    .secret-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(201, 59, 118, 0.28);
+      color: var(--rose-deep);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(139, 30, 75, 0.08);
+    }
+
+    .envelope-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      font-weight: 700;
+      color: var(--rose-deep);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .envelope-subtitle {
+      max-width: 440px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(350px, 88vw);
+      height: 225px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      filter: drop-shadow(0 22px 35px rgba(139, 30, 75, 0.22));
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #f59bc2, #df669b);
+      border-radius: 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .envelope-letter-peek {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 16px;
+      bottom: 16px;
+      background: var(--white);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      box-shadow: inset 0 0 0 1px rgba(201, 59, 118, 0.16);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-letter-peek span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--rose-deep);
+      font-weight: 600;
+    }
+
+    .envelope-letter-peek small {
+      font-size: 0.68rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--rose-main);
+      margin-top: 4px;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 122px;
+      background: linear-gradient(180deg, #ffa8cd 0%, #eb75a8 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #ffbdd9 0%, #f183b4 60%, #e3629b 100%);
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 18px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e75492, #991c50);
+      border: 3px solid var(--gold-light);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(107, 17, 54, 0.35);
+      cursor: pointer;
+      transition: transform 0.22s ease;
+    }
+
+    .wax-seal:hover {
+      transform: translateX(-50%) scale(1.06);
+    }
+
+    .wax-seal strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .wax-seal small {
+      font-size: 0.52rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.92;
+    }
+
+    .tap-hint {
+      margin-top: 24px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+      animation: pulseText 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.65; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    /* CONTENIDO PRINCIPAL DE LA TARJETA */
+    .invitation-main {
+      display: none;
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 16px 96px;
+      animation: fadeSlideUp 0.8s ease forwards;
+    }
+
+    .invitation-main.visible {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-surface {
+      background: rgba(255, 250, 252, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      padding: 32px 22px 36px;
+    }
+
+    @media (min-width: 560px) {
+      .card-surface {
+        padding: 44px 38px 46px;
+      }
+    }
+
+    /* Banner de secreto / sorpresa */
+    .secret-alert {
+      background: linear-gradient(135deg, #ffe3f0, #ffd1e6);
+      border: 1.5px dashed var(--rose-main);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 26px;
+      text-align: center;
+    }
+
+    .secret-alert-tag {
+      display: inline-block;
+      background: var(--rose-deep);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .secret-alert p {
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
+    /* Encabezado quinceañera */
+    .hero-header {
+      text-align: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(201, 59, 118, 0.16);
+    }
+
+    .kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--rose-main);
+      margin-bottom: 8px;
+    }
+
+    .quince-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.4rem, 11vw, 5rem);
+      font-weight: 700;
+      line-height: 0.92;
+      background: linear-gradient(135deg, var(--rose-deep), var(--rose-bright), var(--gold-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .honoree-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.3rem, 7.5vw, 3.5rem);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--rose-deep);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .brindis-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fde2ee, #f9c7de, #fde2ee);
+      color: var(--rose-deep);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    /* Frase emotiva */
+    .poetic-quote {
+      margin: 24px 0;
+      padding: 22px 20px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fff8fb 0%, #fdeaf2 100%);
+      border-left: 4px solid var(--rose-main);
+      text-align: center;
+      box-shadow: inset 0 0 0 1px rgba(201, 59, 118, 0.1);
+    }
+
+    .poetic-quote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.22rem, 3.8vw, 1.48rem);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--rose-deep);
+    }
+
+    .poetic-quote p + p {
+      margin-top: 12px;
+    }
+
+    /* Cuenta regresiva */
+    .countdown-box {
+      background: linear-gradient(135deg, #fff0f6, #fad4e6);
+      border: 1px solid rgba(201, 59, 118, 0.2);
+      border-radius: 20px;
+      padding: 18px 14px;
+      margin: 22px 0 26px;
+      text-align: center;
+    }
+
+    .countdown-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+      margin-bottom: 12px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-unit {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 10px 6px;
+      box-shadow: 0 6px 16px rgba(139, 30, 75, 0.08);
+    }
+
+    .time-unit strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      line-height: 1.05;
+    }
+
+    .time-unit span {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+    }
+
+    /* Tarjetas de información */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 540px) {
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .info-card.full-span {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .info-card {
+      background: var(--white);
+      border: 1px solid rgba(201, 59, 118, 0.15);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .info-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .info-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffe0ee, #f8b8d4);
+      color: var(--rose-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .info-card h3 {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--rose-main);
+    }
+
+    .info-main-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .info-sub-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--rose-main), var(--rose-deep));
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(139, 30, 75, 0.24);
+      transition: transform 0.2s ease;
+    }
+
+    .map-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Caja de música */
+    .music-box {
+      background: linear-gradient(135deg, #fff2f8, #fce0ed);
+      border: 1px solid rgba(201, 59, 118, 0.22);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .music-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .music-meta strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--rose-deep);
+    }
+
+    .music-meta span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .music-toggle-btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--rose-deep);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(139, 30, 75, 0.22);
+    }
+
+    .yt-player-frame {
+      margin-top: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(201, 59, 118, 0.2);
+      background: #240915;
+      height: 185px;
+    }
+
+    .yt-player-frame iframe {
+      width: 100%;
+      height: 185px;
+      border: 0;
+      display: block;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-petals" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Botón flotante de música -->
+  <button type="button" class="music-fab" id="musicFab" onclick="toggleMusic()" aria-label="Reproducir o pausar música">
+    <span class="eq-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span id="musicFabLabel">No crezcas más — Tercer Cielo</span>
+  </button>
+
+  <!-- SOBRE SECRETO -->
+  <section class="envelope-overlay" id="envelopeOverlay">
+    <div class="secret-badge">🤫 Invitación Sorpresa • Shhh... Es Secreto</div>
+    <h1 class="envelope-title">Un Brindis Muy Especial</h1>
+    <p class="envelope-subtitle">
+      Toca el sello para abrir esta invitación secreta. Recuerda mantener el misterio para sorprender a <strong>Nahi</strong>.
+    </p>
+
+    <div class="envelope-wrapper" id="envelopeCard" onclick="openInvitation()">
+      <div class="envelope-back"></div>
+      <div class="envelope-letter-peek">
+        <span>Nahiara Quinteros</span>
+        <small>15 Años • Sorpresa</small>
+      </div>
+      <div class="envelope-flap" id="envelopeFlap"></div>
+      <div class="envelope-pocket"></div>
+      <button type="button" class="wax-seal" id="waxSeal" onclick="event.stopPropagation(); openInvitation();" aria-label="Abrir invitación">
+        <strong>15</strong>
+        <small>Abrir</small>
+      </button>
+    </div>
+
+    <p class="tap-hint">✨ Toca el sello "15" para abrir ✨</p>
+  </section>
+
+  <!-- TARJETA PRINCIPAL -->
+  <main class="invitation-main" id="invitationMain">
+    <div class="card-surface">
+      <div class="secret-alert">
+        <span class="secret-alert-tag">🔒 Mantengamos el Secreto</span>
+        <p>
+          ¡Es una sorpresa para <strong>Nahi</strong>! Por favor no le digas nada ni le comentes sobre este brindis para que la emoción sea total cuando llegue.
+        </p>
+      </div>
+
+      <header class="hero-header">
+        <div class="kicker">Pequeño Brindis Sorpresa</div>
+        <div class="quince-number">15</div>
+        <h1 class="honoree-name">Nahiara Quinteros</h1>
+        <div class="brindis-pill">🥂 Celebrando los 15 de Nahi</div>
+      </header>
+
+      <blockquote class="poetic-quote">
+        <p>“Hace quince años nació una hermosa niña, enviada por Dios para ser criada y formada como el más grande tesoro.”</p>
+        <p>“Hay momentos en la vida que imaginamos, soñamos y esperamos. Uno de esos momentos ha llegado...”</p>
+      </blockquote>
+
+      <div class="countdown-box">
+        <div class="countdown-label">Falta para el brindis del Viernes 26/12/2026 a las 13:00 hs</div>
+        <div class="countdown-grid" id="countdownGrid">
+          <div class="time-unit"><strong id="days">00</strong><span>Días</span></div>
+          <div class="time-unit"><strong id="hours">00</strong><span>Horas</span></div>
+          <div class="time-unit"><strong id="minutes">00</strong><span>Min</span></div>
+          <div class="time-unit"><strong id="seconds">00</strong><span>Seg</span></div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-icon">📅</div>
+            <h3>Fecha</h3>
+          </div>
+          <div class="info-main-text">Viernes 26/12/2026</div>
+          <p class="info-sub-text">26 de diciembre de 2026 • Brindis sorpresa</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-icon">🕐</div>
+            <h3>Horario</h3>
+          </div>
+          <div class="info-main-text">13:00 a 19:00 hs</div>
+          <p class="info-sub-text">Tiempo para compartir juntos y celebrar</p>
+        </div>
+
+        <div class="info-card full-span">
+          <div class="info-card-header">
+            <div class="info-icon">🏊‍♀️</div>
+            <h3>Lugar y Ubicación</h3>
+          </div>
+          <div class="info-main-text">Pileta de Ulises y Jonás</div>
+          <p class="info-sub-text">
+            Dirección: <strong>Corrientes al final</strong> • ¡No olvides traer tu malla para disfrutar de la pileta!
+          </p>
+          <a
+            class="map-btn"
+            href="https://maps.app.goo.gl/8wai8C4kSov6bzLV8?g_st=ic"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📍 Ver Ubicación en Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="music-box">
+        <div class="music-top-row">
+          <div class="music-meta">
+            <strong>🎵 Tercer Cielo — No Crezcas Más</strong>
+            <span id="musicStatusText">Toca ▶ en el video para escuchar</span>
+          </div>
+          <button type="button" class="music-toggle-btn" id="musicInlineBtn" onclick="toggleMusic()">
+            ▶ Reproducir / Pausar
+          </button>
+        </div>
+        <div class="yt-player-frame">
+          <iframe
+            id="ytPlayerFrame"
+            src="https://www.youtube.com/embed/vwp1yxtcD7I?enablejsapi=1&rel=0&playsinline=1"
+            title="Tercer Cielo - No Crezcas Más (Letras/Lyric)"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <p class="footer-note">
+        Con mucho cariño y complicidad • ¡Guardemos el secreto hasta el 26/12/2026! 💕
+      </p>
+    </div>
+  </main>
+
+  <script>
+    let isOpened = false;
+    let isPlaying = false;
+    let ytPlayer = null;
+    let ytReady = false;
+    let pendingPlayOnOpen = false;
+
+    (function loadYouTubeAPI() {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      const firstScript = document.getElementsByTagName('script')[0];
+      firstScript.parentNode.insertBefore(tag, firstScript);
+    })();
+
+    function onYouTubeIframeAPIReady() {
+      try {
+        ytPlayer = new YT.Player('ytPlayerFrame', {
+          events: {
+            onReady: function (event) {
+              ytReady = true;
+              try {
+                event.target.unMute();
+                event.target.setVolume(100);
+              } catch (e) {}
+              if (pendingPlayOnOpen) {
+                triggerYouTubePlay();
+              }
+            },
+            onStateChange: function (event) {
+              if (event.data === YT.PlayerState.PLAYING) {
+                setPlayingUI(true);
+              } else if (
+                event.data === YT.PlayerState.PAUSED ||
+                event.data === YT.PlayerState.ENDED
+              ) {
+                setPlayingUI(false);
+              }
+            }
+          }
+        });
+      } catch (err) {
+        ytReady = false;
+      }
+    }
+
+    function triggerYouTubePlay() {
+      pendingPlayOnOpen = true;
+      try {
+        if (ytPlayer && typeof ytPlayer.unMute === 'function') {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(100);
+        }
+        if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+          ytPlayer.playVideo();
+          setPlayingUI(true);
+          return;
+        }
+      } catch (e) {}
+
+      try {
+        const iframe = document.getElementById('ytPlayerFrame');
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(
+            JSON.stringify({ event: 'command', func: 'unMute', args: [] }),
+            '*'
+          );
+          iframe.contentWindow.postMessage(
+            JSON.stringify({ event: 'command', func: 'setVolume', args: [100] }),
+            '*'
+          );
+          iframe.contentWindow.postMessage(
+            JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
+            '*'
+          );
+          setPlayingUI(true);
+        }
+      } catch (e2) {}
+    }
+
+    function triggerYouTubePause() {
+      pendingPlayOnOpen = false;
+      try {
+        if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+          ytPlayer.pauseVideo();
+        }
+      } catch (e) {}
+      try {
+        const iframe = document.getElementById('ytPlayerFrame');
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(
+            JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }),
+            '*'
+          );
+        }
+      } catch (e2) {}
+      setPlayingUI(false);
+    }
+
+    function setPlayingUI(playing) {
+      isPlaying = playing;
+      const fab = document.getElementById('musicFab');
+      const status = document.getElementById('musicStatusText');
+      if (fab) {
+        fab.classList.toggle('playing', playing);
+      }
+      if (status) {
+        status.textContent = playing
+          ? 'Reproduciendo • Tercer Cielo - No Crezcas Más'
+          : 'Pausada • Toca ▶ en el video para escuchar';
+      }
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        triggerYouTubePause();
+      } else {
+        triggerYouTubePlay();
+      }
+    }
+
+    function openInvitation() {
+      triggerYouTubePlay();
+
+      if (isOpened) return;
+      isOpened = true;
+
+      try {
+        const flap = document.getElementById('envelopeFlap');
+        if (flap) {
+          flap.style.transform = 'rotateX(180deg)';
+        }
+      } catch (e) {}
+
+      try {
+        launchRoseConfetti();
+      } catch (e) {}
+
+      setTimeout(function () {
+        const overlay = document.getElementById('envelopeOverlay');
+        const main = document.getElementById('invitationMain');
+        if (overlay) {
+          overlay.classList.add('hidden-envelope');
+        }
+        if (main) {
+          main.classList.add('visible');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(function () {
+          if (pendingPlayOnOpen) {
+            triggerYouTubePlay();
+          }
+        }, 250);
+      }, 420);
+    }
+
+    function updateCountdown() {
+      const target = new Date('2026-12-26T13:00:00-03:00').getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      const dEl = document.getElementById('days');
+      const hEl = document.getElementById('hours');
+      const mEl = document.getElementById('minutes');
+      const sEl = document.getElementById('seconds');
+
+      if (dEl) dEl.textContent = String(days).padStart(2, '0');
+      if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+      if (mEl) mEl.textContent = String(minutes).padStart(2, '0');
+      if (sEl) sEl.textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function launchRoseConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.style.display = 'block';
+
+      const colors = ['#ff69a8', '#ff9ec7', '#d83a7a', '#ffd1e6', '#e5b85c', '#fff0f6'];
+      const pieces = Array.from({ length: 85 }, function () {
+        return {
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * canvas.height * 0.4,
+          w: 6 + Math.random() * 7,
+          h: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 2.2 + Math.random() * 3.5,
+          vx: (Math.random() - 0.5) * 2.2,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.14
+        };
+      });
+
+      let frames = 0;
+      function draw() {
+        frames++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(function (p) {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        if (frames < 150) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.style.display = 'none';
+        }
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
