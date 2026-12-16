@@ -673,20 +673,16 @@
       box-shadow: 0 6px 16px rgba(139, 30, 75, 0.22);
     }
 
-    .yt-player-frame {
-      margin-top: 12px;
-      border-radius: 14px;
+    /* Reproductor oculto para escuchar solo el audio */
+    .yt-hidden-audio {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 1px;
+      height: 1px;
       overflow: hidden;
-      border: 1px solid rgba(201, 59, 118, 0.2);
-      background: #240915;
-      height: 185px;
-    }
-
-    .yt-player-frame iframe {
-      width: 100%;
-      height: 185px;
-      border: 0;
-      display: block;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .footer-note {
@@ -712,7 +708,7 @@
     <span class="eq-bars" aria-hidden="true">
       <span></span><span></span><span></span>
     </span>
-    <span id="musicFabLabel">No crezcas más — Tercer Cielo</span>
+    <span id="musicFabLabel">No crezcas mas — Tercer cielo</span>
   </button>
 
   <!-- SOBRE SECRETO -->
@@ -814,18 +810,18 @@
       <div class="music-box">
         <div class="music-top-row">
           <div class="music-meta">
-            <strong>🎵 Tercer Cielo — No Crezcas Más</strong>
-            <span id="musicStatusText">Toca ▶ en el video para escuchar</span>
+            <strong>🎵 No crezcas mas — Tercer cielo</strong>
+            <span id="musicStatusText">Al abrir el sobre intenta sonar; si no, usa el botón</span>
           </div>
           <button type="button" class="music-toggle-btn" id="musicInlineBtn" onclick="toggleMusic()">
             ▶ Reproducir / Pausar
           </button>
         </div>
-        <div class="yt-player-frame">
+        <div class="yt-hidden-audio" aria-hidden="true">
           <iframe
             id="ytPlayerFrame"
-            src="https://www.youtube.com/embed/vwp1yxtcD7I?enablejsapi=1&rel=0&playsinline=1"
-            title="Tercer Cielo - No Crezcas Más (Letras/Lyric)"
+            src="https://www.youtube.com/embed/-KBri3hF35k?autoplay=1&enablejsapi=1&rel=0&playsinline=1"
+            title="No crezcas mas - Tercer cielo"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen
           ></iframe>
@@ -945,8 +941,8 @@
       }
       if (status) {
         status.textContent = playing
-          ? 'Reproduciendo • Tercer Cielo - No Crezcas Más'
-          : 'Pausada • Toca ▶ en el video para escuchar';
+          ? 'Reproduciendo • No crezcas mas - Tercer cielo'
+          : 'Pausada • Toca el botón para escuchar';
       }
     }
 
